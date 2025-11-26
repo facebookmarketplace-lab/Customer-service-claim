@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Service Center - Claim Portal</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+        .header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2em;
+            font-weight: 700;
+        }
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 1.1em;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        .intro {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            border-left: 5px solid #007bff;
+        }
+        .intro h2 {
+            margin: 0 0 10px 0;
+            color: #007bff;
+        }
+        .intro p {
+            margin: 0;
+            color: #555;
+        }
+        .why-us {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .why-us h3 {
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .why-us .features {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .feature {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+            margin: 10px;
+        }
+        .feature i {
+            font-size: 2.5em;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+        .feature h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+        .feature p {
+            margin: 0;
+            color: #666;
+        }
+        .form-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        .form-section h3 {
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        .submit-btn:hover {
+            background: #218838;
+        }
+        .live-chat {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 1px solid #ffeeba;
+        }
+        .live-chat h3 {
+            color: #856404;
+            margin: 0 0 10px 0;
+        }
+        .live-chat p {
+            color: #856404;
+            margin: 0 0 15px 0;
+        }
+        .live-chat button {
+            background: #ffc107;
+            color: #212529;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        .live-chat button:hover {
+            background: #e0a800;
+        }
+        .trust-badges {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .trust-badges h3 {
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+        .badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .badge {
+            margin: 10px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        .badge i {
+            font-size: 2em;
+            color: #28a745;
+            margin-bottom: 5px;
+        }
+        .testimonials {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .testimonials h3 {
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+        .testimonial {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px auto;
+            max-width: 400px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        .testimonial p {
+            margin: 0;
+            color: #555;
+        }
+        .testimonial cite {
+            display: block;
+            margin-top: 10px;
+            font-style: italic;
+            color: #666;
+        }
+        .footer {
+            background: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #0056b3;
+        }
+        .footer p {
+            margin: 0 0 10px 0;
+        }
+        .footer a {
+            color: #e9ecef;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        .disclaimer {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            color: #856404;
+            font-size: 0.9em;
+            border: 1px solid #ffeeba;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Customer Service Center</h1>
+        <p>Your Trusted Partner for Claims and Refunds</p>
+    </div>
+    
+    <div class="container">
+        <div class="intro">
+            <h2>Claim Your Refund Today</h2>
+            <p>Claims are processed instantly without bank delays. Our secure portal ensures your information is handled with the utmost confidentiality.</p>
+        </div>
+        
+        <div class="why-us">
+            <h3>Why Choose Customer Service Center?</h3>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Secure & Private</h4>
+                    <p>End-to-end encryption for all data.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-clock"></i>
+                    <h4>Instant Processing</h4>
+                    <p>No delays in claim resolution.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-headset"></i>
+                    <h4>24/7 Support</h4>
+                    <p>Round-the-clock assistance.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-money-check-alt"></i>
+                    <h4>No Hidden Fees</h4>
+                    <p>Free claims with direct payouts.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <div class="disclaimer">
+                <p><strong>Important:</strong> This form is for customers of our service only. Please provide accurate details to expedite your claim. All submissions are confidential and processed by our dedicated team.</p>
+            </div>
+            <h3>Submit Your Claim</h3>
+            <form action="mailto:customerservicelivepro@gmail.com" method="post" enctype="text/plain">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="Full Name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="Email Address" placeholder="Enter your email address" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="Phone Number" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label for="booking-order">Booking/Order Number</label>
+                    <input type="text" id="booking-order" name="Booking/Order Number" placeholder="e.g., ORD-123456789" required>
+                </div>
+                <div class="form-group">
+                    <label for="account-ref">Account/Reference Number</label>
+                    <input type="text" id="account-ref" name="Account/Reference Number" placeholder="e.g., ACC-987654321" required>
+                </div>
+                <div class="form-group">
+                    <label for="transaction-id">Transaction ID (if applicable)</label>
+                    <input type="text" id="transaction-id" name="Transaction ID" placeholder="e.g., TXN-ABC123XYZ">
+                </div>
+                <div class="form-group">
+                    <label for="flight-number">Flight Number (if flight-related)</label>
+                    <input type="text" id="flight-number" name="Flight Number" placeholder="e.g., AA101">
+                </div>
+                <div class="form-group">
+                    <label for="date">Departure/Transaction Date</label>
+                    <input type="date" id="date" name="Departure/Transaction Date" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Detailed Description of Issue</label>
+                    <textarea id="description" name="Detailed Description of Issue" placeholder="Describe your issue in detail" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Claim</button>
+            </form>
+        </div>
+        
+        <div class="live-chat">
+            <h3>Still Need Help?</h3>
+            <p>Chat with our expert team in real-time for immediate assistance.</p>
+            <button onclick="tidioChatApi.open();">Start Live Chat</button>
+        </div>
+        
+        <div class="trust-badges">
+            <h3>Trusted by Millions</h3>
+            <div class="badges">
+                <div class="badge">
+                    <i class="fas fa-lock"></i>
+                    <p>SSL Secured</p>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Verified Service</p>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-star"></i>
+                    <p>5-Star Rated</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="testimonials">
+            <h3>What Our Customers Say</h3>
+            <div class="testimonial">
+                <p>"Fast and reliable service. Got my refund instantly!"</p>
+                <cite>- John D.</cite>
+            </div>
+            <div class="testimonial">
+                <p>"Excellent support team. Highly recommend."</p>
+                <cite>- Sarah L.</cite>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>&copy; 2023 Customer Service Center. All rights reserved.</p>
+        <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="mailto:customerservicelivepro@gmail.com">Contact Us</a></p>
+    </div>
+
+    <!-- Tidio Live Chat Script -->
+    <script src="//code.tidio.co/aapzg35zdbuwepizlexusecjoel4tpdn.js" async></script>
+</body>
+</html>
